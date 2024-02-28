@@ -1,3 +1,3 @@
 Welcome to the minecat wiki!
 
-- [minecat-v0.5教程](./minecat-v0.5教程)
+- [Minecat-v0.5教程](./minecat-v0.5教程)
