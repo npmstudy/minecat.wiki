@@ -99,3 +99,35 @@ vitest 1.3之后
 
 后面更新vitest版本的时候需要注意。
 
+## 解耦
+
+```js
+
+✅good
+export async function add(cmd) {
+  const moduleName =
+    cmd.input["_"].length !== 0 ? cmd.input["_"][0] : "yourmodule";
+
+  const proj_type = getProjectType();
+
+  const { response, pkgHome } = await getPrompts(proj_type, moduleName);
+}
+
+
+❌bad
+export async function add(cmd) {
+  const moduleName =
+    cmd.input["_"].length !== 0 ? cmd.input["_"][0] : "yourmodule";
+
+  const { response, pkgHome } = await getPrompts(moduleName);
+}
+
+```
+
+将proj_type隐藏到getPrompts不是一种好办法，不好测试，可读性也较差。
+
+这点在https://vitest.dev/guide/mocking.html#mocking-pitfalls里有讲解，下面推荐用di，其实不需要，这样组合也是ok的。
+
+
+
+
