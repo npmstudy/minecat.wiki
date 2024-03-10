@@ -126,7 +126,7 @@ export async function add(cmd) {
 
 将proj_type隐藏到getPrompts不是一种好办法，不好测试，可读性也较差。
 
-这点在https://vitest.dev/guide/mocking.html#mocking-pitfalls里有讲解，下面推荐用di，其实不需要，这样组合也是ok的。
+这点在[vitest mocking pitfalls](https://vitest.dev/guide/mocking.html#mocking-pitfalls)里有讲解，下面推荐用di，其实不需要，这样组合也是ok的。
 
 
 
